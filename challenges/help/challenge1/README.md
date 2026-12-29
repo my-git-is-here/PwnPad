@@ -6,7 +6,7 @@
 - [ ] Find the UART header on the PWNPAD.
     *Connect RX from PWNPAD to the RX on Arduino
     *Connect TX from PWNPAD to the RX on Arduino
-![Arduino Wiring for Serial Bridge](../../../docs/img/base-octocat.svg)
+![Arduino Wiring for Serial Bridge](/docs/img/Arduino_UART_Bridge.png)
 - [ ] Open Putty and connect to Arduino (COMx on windows or /dev/ttyUSBx on linux) Use the default BAUD rate.
 - [ ] Read and submit flag
 
