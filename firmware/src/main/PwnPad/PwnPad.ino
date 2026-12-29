@@ -70,7 +70,6 @@ void morseMessager(String morse, int speed);
 
 void setup(){
   initialize();
-  Serial.println("------------------------"); // TO BE REMOVED
   modeReader(); //helps for steadier digitalRead for some reason
   challengeSelector(modeReader());
 }
@@ -78,7 +77,6 @@ void setup(){
 
 void loop()
 {
-  Serial.print(".");  // TO BE REMOVED
   delay(1000);
 }
 
@@ -168,7 +166,7 @@ void challengeSelector(int mode){
     default:
       Serial.begin(9600);
       delay(10);
-      Serial.println("No challenge was selected!");
+      Serial.println(F("No challenge was selected!"));
   }
 }
 
@@ -190,30 +188,30 @@ void handheld_challenge_uart(){
   digitalWrite(LED_1, LED_1_STATE);
   digitalWrite(LED_2, LED_2_STATE);
 
-  Serial.println("+=========== Welcome To The UART Challenge ===========+");
-  Serial.println("|       You Successfully Identified The Baudrate      |");
-  Serial.println("|            You Can Now Control The LEDS             |");
-  Serial.println("|                 TS{U@rt_15_@w3s0m3}                 |");
-  Serial.println("+=====================================================+\n\n");
+  Serial.println(F("+=========== Welcome To The UART Challenge ===========+"));
+  Serial.println(F("|       You Successfully Identified The Baudrate      |"));
+  Serial.println(F("|            You Can Now Control The LEDS             |"));
+  Serial.println(F("|                 TS{U@rt_15_@w3s0m3}                 |"));
+  Serial.println(F("+=====================================================+\n\n"));
 
   while(1) {
 
-    Serial.print("\nSELECT LED (1/2/3) > ");
+    Serial.print(F("\nSELECT LED (1/2/3) > "));
     while(Serial.available() <= 0){};
 
     while (Serial.available() > 0) {
       char led = Serial.read();
       Serial.println(led);
       if (led != '1' && led != '2' && led != '3'){
-        Serial.println("\nError Wrong Id !");
+        Serial.println(F("\nError Wrong Id !"));
       }
       else{
-        Serial.print("\nSELECT STATUS (0/1) > ");
+        Serial.print(F("\nSELECT STATUS (0/1) > "));
         while(Serial.available() <= 0){};   
         char status = Serial.read();
         Serial.println(status);
         if (status != '1' && status != '0'){
-          Serial.println("\nSomething Went Wrong!");
+          Serial.println(F("\nSomething Went Wrong!"));
           break;
         }
 
@@ -252,7 +250,7 @@ void handheld_challenge_uart_v2(){
     Serial.begin(31337);
     delay(10);
     while(1){
-      Serial.println("TS{N0w_Y0u_@r3_@n_el173_H@(k3r}");
+      Serial.println(F("TS{N0w_Y0u_@r3_@n_el173_H@(k3r}"));
       delay(2000);
     }
 }
@@ -261,7 +259,7 @@ void handheld_challenge_i2c(){
   String OTP = "TS{(h@||eng3_07P_i5_"; 
 
   Wire.begin(); 
-  randomSeed(analogRead(0));
+  randomSeed(8675309);
 
   for (int r=0; r < 10; r++)
   {
@@ -393,7 +391,7 @@ void handheld_challenge_firmware_extraction(){
     if (digitalRead(BTN_OK) == HIGH){
       delay(10);
       if (strcmp(MorseInput , SECRET) == 0){
-        Serial.println("SECTER MODE UNLOCKED: TS{F1rmw@re_S3cret}");  
+        Serial.println(F("SECTER MODE UNLOCKED: TS{F1rmw@re_S3cret}"));  
         while(true){
           digitalWrite(LED_0, HIGH);
           delay(100);
@@ -440,7 +438,7 @@ void handheld_challenge_voltage_glitch(){
   Serial.begin(9600);
   pinMode(TRIGGER, OUTPUT);
   digitalWrite(TRIGGER, LOW);
-  Serial.println("\nI will never tell you my secret !");
+  Serial.println(F("\nI will never tell you my secret !"));
 
   while(1){
     
@@ -457,13 +455,13 @@ void handheld_challenge_voltage_glitch(){
     digitalWrite(TRIGGER, LOW);
 
     if ( i != 200 || j != 200 || cnt != 40000 ){
-      Serial.println("TS{Gl1th3s_@r3_Awe50m3_!}");
-      Serial.println("---------------------");
-      Serial.print("i: ");
+      Serial.println(F("TS{Gl1th3s_@r3_Awe50m3_!}"));
+      Serial.println(F("---------------------"));
+      Serial.print(F("i: "));
       Serial.println(i);
-      Serial.print("j: ");
+      Serial.print(F("j: "));
       Serial.println(j);
-      Serial.print("cnt: ");
+      Serial.print(F("cnt: "));
       Serial.println(cnt);
       delay(60000);
     }
@@ -480,7 +478,7 @@ void handheld_challenge_voltage_glitch_v2(){
   Serial.begin(9600);
   pinMode(TRIGGER_V2, OUTPUT);
   digitalWrite(TRIGGER_V2, LOW);
-  Serial.println("\nHahaha, I changed my trigger go and find it");
+  Serial.println(F("\nHahaha, I changed my trigger go and find it"));
 
   while(1){
     
@@ -496,7 +494,7 @@ void handheld_challenge_voltage_glitch_v2(){
     digitalWrite(TRIGGER_V2, LOW);
 
     if ( i != MAX || j != MAX || cnt != 40000 ){
-      Serial.println("TS{0h_n0_y0u_foun6_my_7r1gg3r}");
+      Serial.println(F("TS{0h_n0_y0u_foun6_my_7r1gg3r}"));
     }
   }
 }
@@ -576,7 +574,7 @@ void handheld_challenge_side_channel_timing_attack(void){
       }
 
       if (flag == 0){
-        Serial.println("TS{Y0u_3nter36_th3_v@ul7}");
+        Serial.println(F("TS{Y0u_3nter36_th3_v@ul7}"));
         while(1){
           digitalWrite(LED_0, HIGH);
           delay(100);
@@ -625,7 +623,7 @@ void handheld_challenge_side_channel_timing_attack_v2(){
   }  
 
   delay(1000);
-  Serial.println("You are no good enough");
+  Serial.println(F("You are no good enough"));
 
   while(1) {
 
@@ -678,7 +676,7 @@ void handheld_challenge_side_channel_timing_attack_v2(){
       }
       if (flag == 0){
         while(1){
-          Serial.println("TS{D@mn_y0u_@r3_g006}");
+          Serial.println(F("TS{D@mn_y0u_@r3_g006}"));
           digitalWrite(LED_0, HIGH);
           delay(100);
           digitalWrite(LED_0, LOW);
@@ -703,9 +701,9 @@ void handheld_challenge_side_channel_timing_attack_v2(){
 void blackbox_chain_UART_Glitch_Attack(void){
   const char password[] = "d3@1bt7*0PqSxc9~^";
   Serial.begin(900847); // dbeef
-  Serial.println("\nWelcome to my Login Interface!");
-  Serial.println("You managed to identify my UART baudrate, now please login.");
-  Serial.println("[+] Please Provide Your Password:");
+  Serial.println(F("\nWelcome to my Login Interface!"));
+  Serial.println(F("You managed to identify my UART baudrate, now please login."));
+  Serial.println(F("[+] Please Provide Your Password:"));
 
   while(1){
       Serial.flush(); 
@@ -721,12 +719,12 @@ void blackbox_chain_UART_Glitch_Attack(void){
       }
 
       if (success == 1) {
-        Serial.println("TS{L0gin_Succ355fu1_!}");
+        Serial.println(F("TS{L0gin_Succ355fu1_!}"));
         Serial.flush(); 
         exit(0);
       } else {
-        Serial.println("[-] Login FAILED");
-        Serial.println("[+] Please Provide Your Password:");
+        Serial.println(F("[-] Login FAILED"));
+        Serial.println(F("[+] Please Provide Your Password:"));
       }
     }
   }
@@ -750,7 +748,7 @@ void blackbox_chain_UART_Timing_Attack(void){
   digitalWrite(LED_1, HIGH);
   digitalWrite(LED_2, HIGH);
   delay(1000);
-  mySerial.println("Please Enter Your 8 Digit PIN:");
+  mySerial.println(F("Please Enter Your 8 Digit PIN:"));
 
   while(1){
     delay(500); 
@@ -778,13 +776,13 @@ void blackbox_chain_UART_Timing_Attack(void){
       }
 
       if (success == 1){
-        mySerial.println("TS{D0n7_M355_w17h_t1m3}");
+        mySerial.println(F("TS{D0n7_M355_w17h_t1m3}"));
         mySerial.flush();
         exit(0);
       }  
       else{
-        mySerial.println("[-] Wrong PIN!");
-        mySerial.println("Please Enter Your 8 Digit PIN:");
+        mySerial.println(F("[-] Wrong PIN!"));
+        mySerial.println(F("Please Enter Your 8 Digit PIN:"));
       }
     } 
   }
@@ -808,7 +806,7 @@ void handheld_challenge_simple_power_analysis(void){
     digitalWrite(TRIGGER, HIGH);
     delay(250);
     Serial.flush();
-    Serial.println("[Enter Password To Tell You My Secret] : ");
+    Serial.println(F("[Enter Password To Tell You My Secret] : "));
 
     while((input_char != '\n') && (index <14)){
       if(Serial.available() > 0){
@@ -826,11 +824,11 @@ void handheld_challenge_simple_power_analysis(void){
     digitalWrite(TRIGGER, LOW);
 
     if(provided_password == password){
-      Serial.println("TS{5P@_ar3_H4rd_Bu7_r3w0rd1n9}");
+      Serial.println(F("TS{5P@_ar3_H4rd_Bu7_r3w0rd1n9}"));
     }
     else{
       delay(random(100));
-      Serial.println("[NOPE - GO AWAY!]");
+      Serial.println(F("[NOPE - GO AWAY!]"));
     }
 
   }
@@ -841,12 +839,12 @@ void handheld_challenge_swd(){
   pinMode(LED_0,INPUT);
   Serial.begin(9600);
   delay(3000);
-  Serial.println("[+] DOOR STATUS: LOCKED");
+  Serial.println(F("[+] DOOR STATUS: LOCKED"));
   while(1){
     if (digitalRead(LED_0) == HIGH) {
-      Serial.println("[+] DOOR STATUS: UNLOCKED");
-      Serial.println("-------------------------");
-      Serial.println("TS{5WD_15_P0werFu11_Use}");
+      Serial.println(F("[+] DOOR STATUS: UNLOCKED"));
+      Serial.println(F("-------------------------"));
+      Serial.println(F("TS{5WD_15_P0werFu11_Use}"));
     }
     delay(500);
   }
@@ -856,14 +854,13 @@ void handheld_challenge_jtag(){
   pinMode(LED_0,INPUT);
   Serial.begin(115200);
   delay(3000);
-  Serial.println("[+] BACKDOOR STATUS: LOCKED");
+  Serial.println(F("[+] BACKDOOR STATUS: LOCKED"));
   while(1){
     if (digitalRead(LED_0) == HIGH) {
-      Serial.println("[+] BACKDOOR STATUS: UNLOCKED");
-      Serial.println("-------------------------");
-      Serial.println("TS{JT@G_5@YS_SWD_1m_Y0ur_F@7h3r}");
+      Serial.println(F("[+] BACKDOOR STATUS: UNLOCKED"));
+      Serial.println(F("-------------------------"));
+      Serial.println(F("TS{JT@G_5@YS_SWD_1m_Y0ur_F@7h3r}"));
     }
     delay(500);
   }
 }
-
