@@ -4,7 +4,7 @@
 - [ ] Connect the SDA from I2C port to channel 1 on Logic Analyzer
 - [ ] Open PulseView and turn PWNPAD on
 
-![Screenshot of connections on PWNPAD to Logic Analyzer](/docs/img/challenge3_connect.jpg)
+![Screenshot of connections on PWNPAD to Logic Analyzer](/docs/img/challenge3_connection.jpg)
 
 - [ ] Setup PulseView
       
