@@ -11,11 +11,15 @@
 - [ ] Set Jumpers for challenge 2
 - [ ] Power on PWNPAD
 - [ ] Open PulseView and determine width of one bit of traffic.
-      
+- [ ] Find BAUD Rate
+<summary>Click "Details" for More: Warning!! Spoilers Ahead</summary>
+
+<details>
 ### Using PulseView
 1. Select a sample rate of 2MHZ
 2. Select 10M samples
 3. Click Run
+
 4. Zoom in on burst of data
 5. Measure smallest bit/wave of data and use this formula ```BAUDRATE = 1/T```(T = decimal of time in seconds you get from above)
    
@@ -30,8 +34,8 @@
 #### Decode flag using Screen/Putty
 1. Repeat steps to connect Arduino as a serial bridge from Challenge 1, but choose the baud rate you calcuated.
 2. You should see the flag printed over and over
-
-
+    
+    </details>
 
 - [ ] Read and submit flag
 
