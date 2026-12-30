@@ -1,8 +1,11 @@
+# Challenge 4
+## Connections
+
 - [ ] Connect Jumpers to PWNPAD for Challenge 4
 - [ ] Connect GND from PWNPAD to GND for Logic Analyzer
 - [ ] Connect SCL from PWNPAD to a channel on Logic Analyzer
 - [ ] Connect SDA from PWNPAD to a channel on Logic Analyzer
-
+# SPOILERS
 <summary>Click "Details for More: WARNING!! Spoilers ahead</summary>
 
 <details>
@@ -22,6 +25,7 @@ for incoming data?
 - [ ] Connect GND from PWNPAD to Arduino GND
 - [ ] Connect SCL from PWNPAD to Arduino SCL
 - [ ] Connect SDA from PWNPAD to Arduino SDA
+### Example Code
 <summary>Click "Deatils" for More: WARNING!! Spoilers Ahead</summary>
 
 <details>
@@ -57,4 +61,5 @@ void loop() {
 - [ ] Connect to Arduino over serial like you did in challenge 1 and 2 and get your flag
 </details>
 
+## End
 - [ ] Submit Flag
