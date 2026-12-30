@@ -3,7 +3,11 @@
 - [ ] Connect SCL from PWNPAD to a channel on Logic Analyzer
 - [ ] Connect SDA from PWNPAD to a channel on Logic Analyzer
 
-![Screenshot of connections for I2C]{/docs/img/challenge3_connection.jpg)
+<summary>Click "Details for More: WARNING!! Spoilers ahead</summary>
+
+<details>
+  
+![Screenshot of connections for I2C](/docs/img/challenge3_connection.jpg)
 
 - [ ] Set Speed in logic Analyzer to 16Mhz
 - [ ] Set Samples to 20M
@@ -18,6 +22,10 @@ for incoming data?
 - [ ] Connect GND from PWNPAD to Arduino GND
 - [ ] Connect SCL from PWNPAD to Arduino SCL
 - [ ] Connect SDA from PWNPAD to Arduino SDA
+<summary>Click "Deatils" for More: WARNING!! Spoilers Ahead</summary>
+
+<details>
+  
 - [ ] Modify sketch with address you found
 - [ ] Upload sketch to Arduino (make sure that the GND and RESET PIN are NOT bridged)
 ```c++
@@ -44,5 +52,9 @@ void loop() {
   // Nothing To Be Done Here
 }
 ```
+</details>
+
 - [ ] Connect to Arduino over serial like you did in challenge 1 and 2 and get your flag
+</details>
+
 - [ ] Submit Flag
